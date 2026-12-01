@@ -1,0 +1,13 @@
+{
+  "name": "dayanir-mi",
+  "version": "0.2.0",
+  "description": "Tarayıcıda çalışan, açık kaynak voksel tabanlı sonlu elemanlar analizi",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/beam.test.mjs && node test/pipeline.test.mjs",
+    "start": "python3 -m http.server 5317",
+    "bench": "node test/bench.mjs"
+  }
+}

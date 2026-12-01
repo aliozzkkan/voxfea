@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dayanır mı? · Tarayıcıda sonlu elemanlar</title>
+<meta name="description" content="Herhangi bir parçanın yük altında dayanıp dayanmayacağını tarayıcıda, kurulum olmadan hesaplayan açık kaynak sonlu elemanlar aracı." />
+<link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    <span class="name">Dayanır mı?</span>
+    <span class="tag">Tarayıcıda sonlu elemanlar analizi</span>
+  </div>
+  <div class="top-actions">
+    <span class="badge" title="Hiçbir veri bilgisayarınızdan çıkmaz">Tüm hesap cihazınızda</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <!-- 1. Parça -->
+    <section class="step">
+      <h2><span class="num">1</span>Parça</h2>
+      <div class="seg" id="srcSeg" role="tablist">
+        <button data-src="template" class="on">Hazır şekil</button>
+        <button data-src="stl">STL dosyası</button>
+      </div>
+      <div id="tplPane">
+        <select id="tpl" aria-label="Şablon"></select>
+        <p class="desc" id="tplDesc"></p>
+        <div class="params" id="params"></div>
+      </div>
+      <div id="stlPane" hidden>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept=".stl" hidden />
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="dropText">STL dosyasını buraya bırakın<br /><small>ya da seçmek için tıklayın</small></span>
+        </label>
+        <label class="field">Dosyadaki birim
+          <select id="unit"><option value="1">mm</option><option value="10">cm</option><option value="1000">m</option><option value="25.4">inç</option></select>
+        </label>
+      </div>
+      <div class="field-row">
+        <span class="lbl">Çözünürlük</span>
+        <div class="seg small" id="resSeg">
+          <button data-res="kaba">Kaba</button><button data-res="orta" class="on">Orta</button><button data-res="ince">İnce</button>
+        </div>
+      </div>
+      <p class="info" id="partInfo"></p>
+    </section>
+
+    <!-- 2. Malzeme -->
+    <section class="step">
+      <h2><span class="num">2</span>Malzeme</h2>
+      <select id="mat" aria-label="Malzeme"></select>
+      <div class="params" id="customMat" hidden>
+        <label class="field">Elastisite modülü <span class="unit-in"><input type="number" data-k="E" /><i>MPa</i></span></label>
+        <label class="field">Poisson oranı <span class="unit-in"><input type="number" data-k="nu" step="0.01" /><i></i></span></label>
+        <label class="field">Akma dayanımı <span class="unit-in"><input type="number" data-k="yield" /><i>MPa</i></span></label>
+        <label class="field">Yoğunluk <span class="unit-in"><input type="number" data-k="density" step="0.01" /><i>g/cm³</i></span></label>
+      </div>
+      <p class="info" id="matInfo"></p>
+    </section>
+
+    <!-- 3. Sabitleme ve yükler -->
+    <section class="step">
+      <h2><span class="num">3</span>Sabitleme ve yükler</h2>
+      <div class="btn-row">
+        <button class="btn ghost" id="addFixed"><span class="dot fixed"></span>Sabit yüzey ekle</button>
+        <button class="btn ghost" id="addLoad"><span class="dot load"></span>Yük ekle</button>
+      </div>
+      <div id="groups" class="groups"></div>
+      <label class="check"><input type="checkbox" id="gravity" /> Parçanın kendi ağırlığını da ekle</label>
+    </section>
+
+    <!-- 4. Analiz -->
+    <section class="step solve-step">
+      <button class="btn primary" id="solve">Analiz et</button>
+      <div class="progress" id="progress" hidden><div class="bar"><i id="progBar"></i></div><span id="progText"></span></div>
+    </section>
+
+    <footer class="foot">
+      Açık kaynak · MIT lisansı. Sonuçlar ön tasarım içindir. İnsan güvenliğini ilgilendiren parçalarda mühendis onayı alın.
+    </footer>
+  </aside>
+
+  <main class="viewport" id="viewport">
+    <canvas id="view"></canvas>
+
+    <div class="vtools">
+      <div class="seg small" id="modeSeg">
+        <button data-mode="setup" class="on">Kurulum</button>
+        <button data-mode="results" disabled>Sonuçlar</button>
+      </div>
+      <div class="seg small icons" id="viewSeg">
+        <button data-view="iso" title="İzometrik">İzo</button>
+        <button data-view="front" title="Önden">Ön</button>
+        <button data-view="top" title="Üstten">Üst</button>
+        <button data-view="right" title="Yandan">Yan</button>
+      </div>
+    </div>
+
+    <div class="pickbar" id="pickbar" hidden>
+      <span class="dot" id="pickDot"></span>
+      <b id="pickTitle"></b>
+      <span class="sep"></span>
+      <div class="seg small" id="toolSeg">
+        <button data-tool="plane" class="on" title="Tıklanan düz yüzeyin tamamını seçer">Düz yüzey</button>
+        <button data-tool="brush" title="Tıklanan noktanın çevresini seçer">Fırça</button>
+      </div>
+      <label class="brush" id="brushWrap" hidden>Çap <input type="range" id="brushR" min="1" max="100" value="20" /></label>
+      <span class="hint">Yüzeylere tıklayın. Tekrar tıklamak seçimi kaldırır.</span>
+      <button class="btn small primary" id="pickDone">Bitti</button>
+    </div>
+
+    <div class="stale" id="stale" hidden>Ayarlar değişti. Sonuçları güncellemek için yeniden analiz edin.</div>
+
+    <section class="results" id="results" hidden>
+      <div class="rhead">
+        <div class="verdict" id="verdict"></div>
+        <button class="icon collapse" id="collapse" title="Kartı küçült">–</button>
+      </div>
+      <dl class="kpis" id="kpis"></dl>
+      <p class="capacity" id="capacity"></p>
+      <ul class="warnings" id="warnings"></ul>
+      <div class="rctl">
+        <div class="field-row">
+          <span class="lbl">Göster</span>
+          <div class="seg small" id="fieldSeg">
+            <button data-field="vm" class="on">Gerilme</button>
+            <button data-field="sf">Güvenlik</button>
+            <button data-field="disp">Esneme</button>
+          </div>
+        </div>
+        <div class="field-row">
+          <span class="lbl">Şekil değişimi</span>
+          <input type="range" id="deform" min="0" max="200" value="100" />
+          <span class="mono" id="deformLbl"></span>
+        </div>
+        <label class="check"><input type="checkbox" id="animate" /> Hareketli göster</label>
+      </div>
+      <div class="btn-row">
+        <button class="btn ghost small" id="report">Rapor oluştur</button>
+        <button class="btn ghost small" id="png">Görüntüyü kaydet</button>
+      </div>
+      <p class="meta" id="meta"></p>
+    </section>
+
+    <div class="legend" id="legend" hidden>
+      <div class="ltitle" id="legendTitle"></div>
+      <div class="lbar" id="legendBar"></div>
+      <div class="lends"><span id="legendLo"></span><span id="legendHi"></span></div>
+    </div>
+
+    <div class="marker" id="marker" hidden></div>
+    <div class="tooltip" id="tooltip" hidden></div>
+    <div class="vempty" id="empty" hidden></div>
+    <div class="hintbar">Sol tık sürükle: döndür · Tekerlek: yakınlaş · Sağ tık sürükle: kaydır</div>
+    <div class="toast" id="toast" hidden></div>
+  </main>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
