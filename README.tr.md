@@ -12,6 +12,8 @@ Kurulum, hesap ya da sunucu gerekmez. Dosyaların bilgisayarından hiç çıkmaz
 ![Tarayıcıda çalışır](https://img.shields.io/badge/çalışır-tarayıcında-orange)
 ![Bağımlılık](https://img.shields.io/badge/çözücü%20bağımlılığı-0-success)
 
+### [▶ Canlı demoyu dene](https://aliozzkkan.github.io/voxfea/)
+
 [English](README.md) · **Türkçe**
 
 <img src="docs/screenshot-results.jpg" alt="VoxFEA'da çelik bir L braketin gerilme haritası, güvenlik katsayısı 3,7" width="100%">
@@ -49,7 +51,9 @@ VoxFEA bu soruyu birkaç tıklamayla cevaplar. Parçayı yükle, nereden tutuldu
 
 ## 🚀 Başlarken
 
-Derleme adımı yok. Klasörü herhangi bir statik dosya sunucusuyla açman yeterli:
+**Sadece denemek mi istiyorsun?** [Canlı demoyu](https://aliozzkkan.github.io/voxfea/) aç, hiçbir şey kurman gerekmez.
+
+Yerelde çalıştırmak için derleme adımı yok. Klasörü herhangi bir statik dosya sunucusuyla açman yeterli:
 
 ```bash
 git clone https://github.com/aliozzkkan/voxfea.git
@@ -142,7 +146,7 @@ examples/           Örnek STL dosyası
 
 - [x] Çok seviyeli (multigrid) çözücü
 - [ ] İngilizce arayüz (çoklu dil desteği)
-- [ ] GitHub Pages'te canlı demo
+- [x] GitHub Pages'te canlı demo
 - [ ] 3D baskı modu: baskı yönüne göre katmanlar arası zayıflık
 - [ ] Yerel ağ sıklaştırma ve otomatik yakınsama kontrolü
 - [ ] Doğal frekans (titreşim) analizi

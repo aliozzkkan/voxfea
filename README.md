@@ -12,6 +12,8 @@ No installation, no account, no server. Your files never leave your computer.
 ![Runs in browser](https://img.shields.io/badge/runs%20in-your%20browser-orange)
 ![Dependencies](https://img.shields.io/badge/solver%20dependencies-0-success)
 
+### [▶ Try the live demo](https://aliozzkkan.github.io/voxfea/)
+
 **English** · [Türkçe](README.tr.md)
 
 <img src="docs/screenshot-results.jpg" alt="VoxFEA showing the stress map of a steel L-bracket with a safety factor of 3.7" width="100%">
@@ -49,7 +51,9 @@ VoxFEA answers that question in a few clicks. Load a part, click where it is hel
 
 ## 🚀 Getting started
 
-There is no build step. Serve the folder with any static file server:
+**Just want to try it?** Open the [live demo](https://aliozzkkan.github.io/voxfea/). Nothing to install.
+
+To run it locally, there is no build step. Serve the folder with any static file server:
 
 ```bash
 git clone https://github.com/aliozzkkan/voxfea.git
@@ -144,7 +148,7 @@ examples/           Sample STL file
 
 - [x] Multigrid solver
 - [ ] English interface (i18n)
-- [ ] Live demo on GitHub Pages
+- [x] Live demo on GitHub Pages
 - [ ] 3D-print mode: weaker between layers depending on print direction
 - [ ] Local refinement and automatic convergence check
 - [ ] Natural frequency (vibration) analysis
