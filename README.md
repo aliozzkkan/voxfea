@@ -1,6 +1,6 @@
-# Dayanır mı?
+# VoxFEA
 
-Herhangi bir parçanın yük altında dayanıp dayanmayacağını **tarayıcıda, kurulum olmadan** hesaplayan açık kaynak sonlu elemanlar aracı.
+**Bu parça dayanır mı?** Herhangi bir parçanın yük altında dayanıp dayanmayacağını **tarayıcıda, kurulum olmadan** hesaplayan açık kaynak sonlu elemanlar aracı.
 
 - Hazır şekil seç ya da STL dosyası yükle
 - Malzemeyi seç (çelik, alüminyum, PLA, PETG, ABS, ahşap ya da kendi değerlerin)

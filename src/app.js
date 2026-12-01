@@ -739,7 +739,7 @@ img{width:100%;border:1px solid #e1e6ec;border-radius:8px;background:#f4f6f8}.no
 </style></head><body>
 <button class="print" onclick="print()">Yazdır / PDF</button>
 <h1>Analiz raporu: ${esc(partName)}</h1>
-<p class="sub">${date} · Dayanır mı? · doğrusal statik sonlu elemanlar analizi</p>
+<p class="sub">${date} · VoxFEA · doğrusal statik sonlu elemanlar analizi</p>
 <div class="v">${esc(verdict)}: güvenlik katsayısı ${num(r.sf, 2)}</div>
 <h2>Sonuçlar</h2><table>
 <tr><td>En yüksek von Mises gerilmesi</td><td>${smart(r.vmMax)} MPa</td></tr>
